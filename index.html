@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>G-Tech Cyber Lab</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/url.png" />
+ </head>
+  <body class="show-login">
+  <header id="main-header">
+    <div class="header-content">
+      <img src="assets/logo.png" id="site-logo" alt="Logo">
+      <p id="site-tagline">A Secure and Resilient Digital Ghana</p>
+    </div>
+  </header>
+
+  <div id="login-screen" class="screen">
+    <div class="card">
+      <h2>Login</h2>
+      <input id="login-username" type="email" placeholder="Email" />
+      <input id="login-password" type="password" placeholder="Password" />
+      <button id="btn-login" class="btn primary">Login</button>
+      <p>Don't have an account? <a href="#" id="link-to-register">Register</a></p>
+    </div>
+  </div>
+
+  <!-- Registration Screen -->
+  <div id="register-screen" class="screen hidden">
+    <div class="card">
+      <h2>Register</h2>
+      <input id="register-username" type="email" placeholder="Enter your email" />
+      <input id="register-password" type="password" placeholder="Choose password" />
+      <button id="btn-register" class="btn primary">Register</button>
+      <p>Already have an account? <a href="#" id="link-to-login">Login</a></p>
+    </div>
+  </div>
+
+  <!-- Welcome Screen -->
+  <div id="welcome-screen" class="screen hidden">
+    <div class="card">
+      <h1>Welcome to G-Tech Cyber Lab</h1>
+      <p>This game is designed to improve your understanding of digital threats.<br>
+         You'll face missions, quizzes, and simulations to sharpen your cybersecurity skills.
+      </p>
+      <div class="btn-row">
+        <button id="btn-start" class="btn primary">Click Here To Start</button>
+        <button id="btn-quit" class="btn tertiary">Quit</button>
+        <button id="btn-view-leaderboard" class="btn secondary">View Leaderboard</button>
+      </div>
+    </div>
+  </div>
+    </div>
+  </div>
+
+  <!-- Leaderboard Screen -->
+  <div id="leaderboard-screen" class="screen hidden">
+  <div class="card">
+    <h2>Leaderboard</h2>
+    <div class="table-wrapper"> <!-- wrap added -->
+      <table>
+        <thead><tr><th>Rank</th><th>User</th><th>Score</th></tr></thead>
+        <tbody id="leaderboard-body"></tbody>
+      </table>
+    </div>
+    <button id="btn-back-from-leaderboard" class="btn tertiary">Back</button>
+  </div>
+</div>
+
+
+        <div id="selection-screen" class="screen hidden">
+    <div class="card">
+      <h2>Select a Module</h2>
+      <div id="module-list" class="btn-column"></div>
+      <button id="btn-simulations" class="btn secondary">🧠 Real-World Simulations</button>
+      <div class="btn-row">
+        <button id="btn-back" class="btn tertiary">Back</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="simulation-screen" class="screen hidden">
+    <div class="card">
+      <h2>Real-World Simulation</h2>
+      <p id="sim-instructions" style="font-size:0.95rem; color:#f1c40f; margin-bottom:1rem;">
+        📋 <strong>How to Play:</strong> Select the option that best responds to each scenario.
+      </p>
+      <h3 id="sim-title">Title</h3>
+      <p id="sim-description">Description</p>
+      <div id="sim-options" class="btn-column"></div>
+      <p id="sim-feedback" class="feedback"></p>
+      <p id="sim-current-score">Score: 0</p>
+      <div class="btn-row">
+      </div>
+      <div class="btn-row">
+        <button id="btn-back-sim" class="btn tertiary">Back to Level</button>
+      </div>
+    </div>
+  </div>
+
+<div id="sim-level-select" class="screen hidden">
+  <h2>Select Simulation Level</h2>
+  <div class="sim-btn-group">
+    <button id="sim-lvl-easy" class="btn">Easy</button>
+    <button id="sim-lvl-medium" class="btn">Medium</button>
+    <button id="sim-lvl-hard" class="btn">Hard</button>
+    <button id="btn-back-from-sim-select" class="btn secondary">Back</button>
+  </div>
+</div>
+
+<div id="sim-end-screen" class="screen hidden">
+  <h2 id="sim-end-message">Simulation Complete!</h2>
+  <p id="sim-end-score">Score: 0/0</p>
+  
+  <div class="sim-btn-group">
+    <button id="btn-sim-next" class="btn primary" style="display: none;">Next Level</button>
+    <button id="btn-sim-restart" class="btn primary" style="display: none;">Retry Level</button>
+    <button id="btn-sim-back" class="btn secondary">Back to Level</button>
+  </div>
+</div>
+
+
+
+  <div id="notes-screen" class="screen hidden">
+    <div class="card">
+      <h2 id="notes-title">Lecture Notes</h2>
+      <div id="notes-content"></div>
+      <div class="btn-row">
+        <button id="btn-proceed" class="btn primary">Proceed</button>
+        <button id="btn-back-notes" class="btn tertiary">Back</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="level-select-container" class="screen hidden">
+    <div class="card">
+      <h2>Select Difficulty</h2>
+      <div id="level-select" class="btn-column">
+        <button id="lvl-easy" class="btn primary">Easy</button>
+        <button id="lvl-medium" class="btn secondary" disabled>Medium</button>
+        <button id="lvl-hard" class="btn tertiary" disabled>Hard</button>
+      </div>
+      <div class="btn-row">
+        <button id="btn-back-level" class="btn tertiary">Back</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="quiz-screen" class="screen hidden">
+    <div class="card">
+      <p id="instruction-text" style="font-size:0.9rem; color:#f1c40f; text-align:right;">Click “Safe” or “Threat” to categorize the message.</p>
+      <div id="level-message" class="hidden"></div>
+      <div id="email-text">Loading…</div>
+      <a id="email-link" href="#" target="_blank"></a>
+      <div id="inbox" class="inbox"></div>
+      <div class="btn-row" id="decision-buttons" style="margin-top:1rem;">
+        <button id="btn-safe" class="btn primary">Safe</button>
+        <button id="btn-threat" class="btn tertiary">Threat</button>
+      </div>
+      <div class="btn-row"><div id="progress">0/0</div><div id="score">Score: 0</div></div>
+      <div class="btn-row"><button id="btn-back-quiz" class="btn tertiary">Back to Levels</button></div>
+      <div id="quiz-end" class="btn-row hidden">
+        <button id="btn-restart" class="btn primary">Play Again</button>
+        <button id="btn-next-level" class="btn secondary">Next Level</button>
+        <button id="btn-back-end" class="btn tertiary">Back to Modules</button>
+      </div>
+    </div>
+  </div>
+
+   <audio id="bg-music" src="assets/background-music.mp3" loop preload="auto"></audio>
+  <audio id="sim-music" src="assets/sim-music.mp3" loop preload="auto"></audio>
+  <audio id="click-sfx" src="assets/click-sound.mp3" preload="auto"></audio>
+  <audio id="feedback-correct" src="assets/correct-sound.mp3" preload="auto"></audio>
+  <audio id="feedback-wrong" src="assets/wrong-sound.mp3" preload="auto"></audio>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script type="module" src="modules.js"></script>
+  <script type="module" src="real_world_simulations.js"></script>
+  <script type="module" src="app.js"></script>
+  <link rel="stylesheet" href="styles.css">
+
+
+</body>
+</html>
